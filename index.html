@@ -1,0 +1,106 @@
+<div class="slider slider-top">
+    <div class="track">
+        <img src="logos/logo_mvs.png" alt="Logo Musikverein Steinhausen e. V.">
+    </div>
+</div>
+
+<div class="slider slider-middle">
+    <div class="track">
+        <img src="logos/logo_mvs.png" alt="Logo Musikverein Steinhausen e. V.">
+    </div>
+</div>
+
+<div class="slider slider-bottom">
+    <div class="track">
+        <img src="logos/logo_mvs.png" alt="Logo Musikverein Steinhausen e. V.">
+    </div>
+</div>
+
+<style>
+
+.slider{
+    overflow:hidden;
+    width:100%;
+    margin:25px 0;
+}
+
+.track{
+    display:flex;
+    gap:40px;
+    width:max-content;
+}
+
+.track img{
+    flex-shrink:0;
+    width:auto;
+}
+
+/* Oberer Slider (+50 %) */
+.slider-top img{
+    height:180px;
+}
+
+/* Mittlerer Slider (100 %) */
+.slider-middle img{
+    height:120px;
+}
+
+/* Unterer Slider (-50 %) */
+.slider-bottom img{
+    height:60px;
+}
+
+</style>
+
+<script>
+
+function initInfiniteSlider(sliderSelector, speed) {
+
+    const track = document.querySelector(sliderSelector + ' .track');
+    const originals = [...track.children];
+
+    while (track.scrollWidth < window.innerWidth * 4) {
+        originals.forEach(el => {
+            track.appendChild(el.cloneNode(true));
+        });
+    }
+
+    let pos = 0;
+
+    function animate() {
+
+        pos += speed;
+
+        const firstLogo = track.firstElementChild;
+
+        const firstWidth =
+            firstLogo.offsetWidth +
+            parseInt(getComputedStyle(track).gap);
+
+        if (pos >= firstWidth) {
+
+            track.appendChild(firstLogo);
+            pos -= firstWidth;
+        }
+
+        track.style.transform =
+            `translateX(${-pos}px)`;
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+}
+
+/*
+   Geschwindigkeit:
+   Mitte = 1.0
+   Oben = 0.5 (50 % langsamer)
+   Unten = 1.5 (50 % schneller)
+*/
+
+initInfiniteSlider('.slider-top', 0.5);
+initInfiniteSlider('.slider-middle', 1);
+initInfiniteSlider('.slider-bottom', 1.5);
+
+</script>
